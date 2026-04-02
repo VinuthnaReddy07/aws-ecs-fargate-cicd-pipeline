@@ -1,0 +1,44 @@
+{
+    "containerDefinitions": [
+        {
+            "name": "application",
+            "image": "<IMAGE_NAME>",
+            "portMappings": [
+                {
+                    "containerPort": 80,
+                    "hostPort": 80,
+                    "protocol": "tcp"
+                }
+            ],
+            "essential": true,
+            "logConfiguration": {
+                "logDriver": "awslogs",
+                "options": {
+                    "awslogs-group": "cicd-logs",
+                    "awslogs-region": "us-east-1",
+                    "awslogs-stream-prefix": "ecs"
+                },
+            },
+        }
+    ],
+    "family": "LabStack-6ebe43c6-55c1-4009-a3c5-6aded3554b95-s9CbfzabEfkEqXJudwGxmM-0-TaskDefinition-CFaBUqKLfer1",
+    "taskRoleArn": "arn:aws:iam::688564131795:role/ecsTaskExecutionRole",
+    "executionRoleArn": "arn:aws:iam::688564131795:role/ecsTaskExecutionRole",
+    "networkMode": "awsvpc",
+    "status": "ACTIVE",
+    "compatibilities": [
+        "EC2",
+        "FARGATE"
+    ],
+    "requiresCompatibilities": [
+        "FARGATE"
+    ],
+    "cpu": "256",
+    "memory": "512",
+    "tags": [
+        {
+            "key": "Name",
+            "value": "GreenTaskDefinition"
+        }
+    ]
+}
